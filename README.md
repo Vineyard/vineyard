@@ -45,4 +45,12 @@ cd vineyard
 ./vineyard-preferences
 ```
 
+### Run From Repository
+
+If you have Nix installed, you can run Vineyard directly from this repo:
+
+```bash
+nix run github:Vineyard/vineyard
+```
+
 Please report any errors, problems, thoughts or ideas you have concerning Vineyard [here on GitHub](https://github.com/Cybolic/vineyard/issues).

@@ -655,7 +655,7 @@ def detect_wine_installations(extra_paths = None):
     installations = {}
     paths = ENV['PATH'].split(':')
     if extra_paths is not None:
-        path += extra_paths
+        paths += extra_paths
     binaries_found = []
     for path in paths:
         wine_binary = os.path.join(path, 'wine')
@@ -669,7 +669,7 @@ def detect_wine_installations(extra_paths = None):
         "%s/.PlayOnLinux/wine/linux-x86/" % ENV['HOME']
     ]
     for search_path in search_paths:
-        if os.path.isdir(search_path):
+        if os.path.isdir(search_path) and os.access(search_path, os.R_OK | os.X_OK):
             for file in os.listdir(search_path):
                 wine_binary = os.path.join(search_path, file, 'bin', 'wine')
                 if os.path.exists(wine_binary):
